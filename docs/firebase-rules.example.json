@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "SENSORES": {
+      "SENSOR_001": {
+        ".read": "auth != null && auth.uid === 'YOUR_FIREBASE_USER_UID'",
+        "medicion_actual": {
+          ".write": "auth != null && auth.uid === 'YOUR_FIREBASE_USER_UID' && newData.exists()",
+          ".validate": "newData.hasChildren(['medicion_id', 'temperatura', 'humedad', 'fecha_hora'])",
+          "medicion_id": {
+            ".validate": "newData.isString()"
+          },
+          "temperatura": {
+            ".validate": "newData.isNumber() && newData.val() >= -40 && newData.val() <= 80"
+          },
+          "humedad": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "fecha_hora": {
+            ".validate": "newData.isString()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
